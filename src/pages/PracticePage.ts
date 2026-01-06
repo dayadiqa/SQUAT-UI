@@ -1,21 +1,16 @@
-import { Page, Locator, expect } from "@playwright/test";
+import { Locator, expect } from "@playwright/test";
 import { BasePage } from "./BasePage";
 import { ENV } from "../constants/env";
 import { ROUTES } from "../constants/routes";
 import { PRACTICE_SELECTORS } from "../constants/selectors";
 
 export class PracticePage extends BasePage {
-  readonly heading: Locator;
-  readonly testLoginLink: Locator;
-  readonly testExceptionsLink: Locator;
+  get practice__txt(): Locator {
+    return PRACTICE_SELECTORS.practice__txt(this.page);
+  }
 
-  constructor(page: Page) {
-    super(page);
-    this.heading = page.locator(PRACTICE_SELECTORS.heading);
-    this.testLoginLink = page.locator(PRACTICE_SELECTORS.testLoginLink);
-    this.testExceptionsLink = page.locator(
-      PRACTICE_SELECTORS.testExceptionsLink,
-    );
+  get test_login_page__btn(): Locator {
+    return PRACTICE_SELECTORS.test_login_page__btn(this.page);
   }
 
   async open() {
@@ -23,10 +18,10 @@ export class PracticePage extends BasePage {
   }
 
   async verifyPageLoaded() {
-    await expect(this.heading).toHaveText("Practice");
+    await expect(this.practice__txt).toHaveText("Practice");
   }
 
   async clickTestLogin() {
-    await this.testLoginLink.click();
+    await this.test_login_page__btn.click();
   }
 }
