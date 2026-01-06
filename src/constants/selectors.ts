@@ -1,10 +1,6 @@
 import { Page } from "@playwright/test";
 
 export const PRACTICE_SELECTORS = {
-  heading: "h1",
-  testLoginLink: 'a[href*="practice-test-login"]',
-  testExceptionsLink: 'a[href*="practice-test-exceptions"]',
-
   home__btn: (page: Page) => page.getByRole("listitem", { name: "Home" }),
   practice__btn: (page: Page) =>
     page.getByRole("listitem", { name: "Practice" }),
